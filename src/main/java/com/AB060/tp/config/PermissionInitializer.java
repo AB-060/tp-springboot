@@ -10,6 +10,6 @@ public class PermissionInitializer implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) {
         // Initialisation des permissions au demarrage
-        System.out.println("Application demarree avec succes");
+        System.out.println("Tp Spring demar");
     }
 }
