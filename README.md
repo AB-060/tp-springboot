@@ -1,7 +1,7 @@
 # TP Spring Boot - API REST
 
 ## Description
-Application Spring Boot permettant de gerer des etudiants et leurs cours via une API REST complete avec persistance en base de donnees H2, securisee avec Spring Security et JWT.
+Application Spring Boot permettant de gerer des etudiants et leurs cours via une API REST complete avec persistance en base de donnees H2, securisee avec Spring Security et JWT, et documentee avec Swagger UI.
 
 ## Technologies utilisees
 - Java 21
@@ -10,7 +10,7 @@ Application Spring Boot permettant de gerer des etudiants et leurs cours via une
 - Spring Security + JWT (jjwt 0.12.7)
 - Spring Validation
 - H2 Database (en memoire)
-- Swagger / OpenAPI
+- Swagger / OpenAPI (springdoc 2.8.6)
 - Maven
 
 ## Structure du projet
@@ -29,6 +29,7 @@ src/main/java/com/AB060/tp/
 - security/UserInfoUserDetailsService.java
 - config/CorsConfig.java
 - config/OpenApiConfig.java
+- config/PermissionInitializer.java
 - TpSpringbootApplication.java
 
 ## Lancer le projet
@@ -58,16 +59,16 @@ Authorization: Bearer <token>
 | elhacen   | 5678     | USER       |
 
 ## Endpoints API
-| Methode | URL                        | Description              |
-|---------|----------------------------|--------------------------|
-| POST    | /auth/login                | Login et obtenir token   |
-| GET     | /students                  | Liste tous les etudiants |
-| POST    | /students                  | Creer un etudiant        |
-| GET     | /students/{id}             | Recuperer par ID         |
-| PUT     | /students/{id}             | Modifier un etudiant     |
-| DELETE  | /students/{id}             | Supprimer un etudiant    |
-| GET     | /students/search?name=Ali  | Recherche par nom        |
-| GET     | /students/page?page=0&size=5 | Pagination             |
+| Methode | URL                          | Description              |
+|---------|------------------------------|--------------------------|
+| POST    | /auth/login                  | Login et obtenir token   |
+| GET     | /students                    | Liste tous les etudiants |
+| POST    | /students                    | Creer un etudiant        |
+| GET     | /students/{id}               | Recuperer par ID         |
+| PUT     | /students/{id}               | Modifier un etudiant     |
+| DELETE  | /students/{id}               | Supprimer un etudiant    |
+| GET     | /students/search?name=Ali    | Recherche par nom        |
+| GET     | /students/page?page=0&size=5 | Pagination               |
 
 ## Exemple de requete POST /students
 {
@@ -75,14 +76,20 @@ Authorization: Bearer <token>
   "email": "ali@test.com"
 }
 
+## Documentation Swagger
+URL : http://localhost:8080/swagger-ui/index.html
+
+Pour tester avec Swagger :
+1. Faire POST /auth/login pour obtenir le token
+2. Cliquer sur Authorize en haut a droite
+3. Entrer : Bearer <token>
+4. Tester les endpoints
+
 ## Console H2
 URL : http://localhost:8080/h2-console
 JDBC URL : jdbc:h2:mem:testdb
 Username : sa
 Password : (vide)
-
-## Documentation Swagger
-URL : http://localhost:8080/swagger-ui/index.html
 
 ## Auteur
 AB3288 - SUPNUM Mauritanie
